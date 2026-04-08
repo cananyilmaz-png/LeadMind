@@ -27,6 +27,7 @@
             </div>
         </header>
 
+        <!-- KPI Kartları -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 text-center md:text-left">
             <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-200">
                 <p class="text-[11px] font-black text-emerald-600 uppercase tracking-[0.2em] mb-3">Güvenli Bölge</p>
@@ -37,18 +38,22 @@
                 <p class="text-slate-500 text-xs font-bold mt-3 uppercase tracking-tight">Şirketlerin %77'si %115 üzerinde.</p>
             </div>
             <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-200">
-                <p class="text-[11px] font-black text-blue-600 uppercase tracking-[0.2em] mb-3">Sermaye Göçü</p>
-                <p class="text-5xl font-black text-slate-900 tracking-tighter">+8</p>
-                <p class="text-slate-500 text-xs font-bold mt-3 uppercase tracking-tight">"Güçlü" grubuna net geçiş sayısı.</p>
+                <p class="text-[11px] font-black text-blue-600 uppercase tracking-[0.2em] mb-3">Üst Gruba Geçiş</p>
+                <div class="flex items-baseline justify-center md:justify-start gap-2">
+                    <p class="text-5xl font-black text-slate-900 tracking-tighter">+8</p>
+                    <p class="text-slate-400 font-bold text-lg">Şirket</p>
+                </div>
+                <p class="text-slate-500 text-xs font-bold mt-3 uppercase tracking-tight">"Güçlü" kategorisine net yükselen sayısı.</p>
             </div>
             <div class="bg-slate-900 p-8 rounded-[2.5rem] text-white relative overflow-hidden group">
-                <p class="text-[11px] font-black text-blue-400 uppercase tracking-[0.2em] mb-3">Kritik Tahliye</p>
-                <p class="text-5xl font-black tracking-tighter">0</p>
+                <p class="text-[11px] font-black text-blue-400 uppercase tracking-[0.2em] mb-3">Kritik Bölge Şirket Sayısı</p>
+                <p class="text-5xl font-black tracking-tighter text-white">0</p>
                 <p class="text-slate-400 text-xs font-bold mt-3 uppercase tracking-tight">%100 sınır altı şirket kalmadı.</p>
             </div>
         </div>
 
-        <div class="bg-white p-8 md:p-12 rounded-[3.5rem] shadow-xl border border-slate-100 mb-12">
+        <!-- Grafik Alanı -->
+        <div class="bg-white p-8 md:p-12 rounded-[3.5rem] shadow-xl border border-slate-100 mb-12 relative">
             <div class="flex flex-col md:flex-row justify-between items-center mb-16 gap-8 text-center md:text-left">
                 <div>
                     <h2 class="text-3xl font-black text-slate-800 tracking-tight">Küme Dağılım Grafiği</h2>
@@ -62,26 +67,27 @@
             <div class="space-y-16" id="chartBody"></div>
         </div>
 
+        <!-- Analiz Alanı -->
         <div class="bg-slate-900 p-10 md:p-14 rounded-[4rem] text-white shadow-2xl relative overflow-hidden border border-white/5">
             <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 text-sm text-slate-300">
                 <div class="space-y-8">
                     <div>
                         <strong class="text-white uppercase text-[11px] font-black tracking-widest block mb-2">Pazar Dayanıklılığı:</strong>
-                        <p>2024'teki kritik 3 şirket 2025'te bu bölgeyi terk etti. Sektörde sermaye açığı kalmadı (veri beklenenler hariç).</p>
+                        <p>2024 yılında kritik seviyelerde yer alan şirketlerin tamamı, 2025 itibarıyla rasyolarını iyileştirerek üst gruplara geçiş yapmıştır. Sektörde sermaye açığı olan yapı kalmamıştır (henüz verisi açıklanmayan şirketler hariç).</p>
                     </div>
                     <div>
                         <strong class="text-white uppercase text-[11px] font-black tracking-widest block mb-2">Konsolidasyon:</strong>
-                        <p>%135+ grubundaki yoğunlaşma, dış şoklara karşı yüksek tamponun kanıtıdır.</p>
+                        <p>%135+ "Güçlü" grubundaki yoğunlaşma, dış şoklara karşı sektör genelinde yüksek bir sermaye tamponu oluşturmuştur.</p>
                     </div>
                 </div>
                 <div class="md:border-l md:border-white/10 md:pl-12 space-y-8">
                     <div>
-                        <strong class="text-white uppercase text-[11px] font-black tracking-widest block mb-2">Sermaye Artışı:</strong>
-                        <p>Güçlü grubundaki +8 şirketlik artış, operasyonel kârdan ziyade nakdi sermaye girişlerinin sonucudur.</p>
+                        <strong class="text-white uppercase text-[11px] font-black tracking-widest block mb-2">Sermaye Tahkimatı:</strong>
+                        <p>Üst gruba geçiş yapan 8 yeni şirket, operasyonel kârdan ziyade yoğun nakdi sermaye girişleriyle finansal yapılarını tahkim etmiştir.</p>
                     </div>
                     <div>
                         <strong class="text-white uppercase text-[11px] font-black tracking-widest block mb-2">Gelecek Öngörüsü:</strong>
-                        <p>Sermaye yoğunluğu, şirketlerin pazar payı rekabetinde rasyolarını kaldıraç olarak kullanacağını gösteriyor.</p>
+                        <p>Sermaye yoğunluğundaki bu artış, şirketlerin önümüzdeki dönemde pazar payı rekabetinde rasyolarını bir büyüme kaldıracı olarak kullanacağını göstermektedir.</p>
                     </div>
                 </div>
             </div>
@@ -103,6 +109,8 @@
         ];
 
         const chartBody = document.getElementById('chartBody');
+        const maxVal = 30;
+
         chartBody.innerHTML = stats.map(s => `
             <div class="relative group">
                 <div class="flex justify-between items-end mb-4 px-2">
@@ -113,9 +121,9 @@
                     <div class="flex items-baseline gap-8 text-right">
                         <div class="flex flex-col">
                             <span class="text-[10px] font-black text-slate-500 mb-1">2024</span>
-                            <span class="text-lg font-black text-slate-500/90">${s.c24}</span>
+                            <span class="text-lg font-black text-slate-500/90 leading-none tracking-tight">${s.c24}</span>
                         </div>
-                        <div class="bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-100">
+                        <div class="bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-100 shadow-sm transition-transform group-hover:scale-105">
                             <span class="text-[9px] font-black text-blue-600 mb-1">2025</span>
                             <div class="flex items-baseline gap-1">
                                 <span class="text-3xl font-black text-slate-900 tracking-tighter leading-none">${s.c25}</span>
@@ -125,9 +133,12 @@
                     </div>
                 </div>
                 <div class="relative h-8 flex items-center bg-slate-100 rounded-full overflow-hidden shadow-inner">
-                    <div class="absolute h-4 bg-slate-400 rounded-full z-10 bar-transition opacity-80" style="width: 0%" data-width="${(s.c24/30)*100}%"></div>
-                    <div class="absolute h-8 ${s.color} rounded-full z-20 bar-transition border-2 border-white shadow-lg" style="width: 0%" data-width="${(s.c25/30)*100}%"></div>
+                    <div class="absolute h-4 bg-slate-400 rounded-full z-10 bar-transition opacity-80" style="width: 0%" data-width="${(s.c24/maxVal)*100}%"></div>
+                    <div class="absolute h-8 ${s.color} rounded-full z-20 bar-transition border-2 border-white shadow-lg group-hover:brightness-110" style="width: 0%" data-width="${(s.c25/maxVal)*100}%"></div>
                 </div>
+                <p class="text-[10px] text-slate-400 mt-2 italic font-bold uppercase tracking-tight opacity-0 group-hover:opacity-100 transition-opacity">
+                    ${s.desc}
+                </p>
             </div>
         `).join('');
 
